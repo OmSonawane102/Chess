@@ -1,0 +1,2 @@
+add_executable(chess_console main.cpp)
+target_link_libraries(chess_console PRIVATE chess_engine)
