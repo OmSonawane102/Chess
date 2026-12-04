@@ -8,6 +8,9 @@ namespace Chess {
 
 constexpr int BOARD_SIZE = 8;
 constexpr int TOTAL_SQUARE = BOARD_SIZE * BOARD_SIZE;
+constexpr int squareIndex(int file, int rank) {
+    return (rank - 1) * BOARD_SIZE + file;
+}
 
 class Board {
 

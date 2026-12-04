@@ -17,7 +17,7 @@ namespace Chess {
 	};
 
 	struct Piece {
-		PieceType type;
 		PieceColor color;
+		PieceType type;
 	};
 }
