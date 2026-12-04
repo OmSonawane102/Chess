@@ -1,10 +1,26 @@
 #pragma once
 
-namespace chess {
+#include<array>
+#include<optional>
+#include<chess/Piece.h>
+
+namespace Chess {
+
+constexpr int BOARD_SIZE = 8;
+constexpr int TOTAL_SQUARE = BOARD_SIZE * BOARD_SIZE;
 
 class Board {
+
 public:
-    const char* name() const;
+    Board();    // sets up starting position
+
+    std::optional<Piece> pieceAt(int index) const;  // read-only access
+
+private:
+    std::array<std::optional<Piece>, TOTAL_SQUARE> m_squares{};
+
+    void setupStartingPosition();
+
 };
 
 }
