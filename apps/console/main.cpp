@@ -1,8 +1,55 @@
 #include <chess/Board.h>
 #include <iostream>
+#include <cctype>
+
+char pieceToChar(const Chess::Piece& piece) {
+    char c = '?';
+    switch (piece.type) {
+        case Chess::PieceType::Pawn :
+            c = 'P';
+            break;
+        case Chess::PieceType::Rook :
+            c = 'R';
+            break;
+        case Chess::PieceType::Knight :
+            c = 'N';
+            break;
+        case Chess::PieceType::Bishop :
+            c = 'B';
+            break;
+        case Chess::PieceType::Queen :
+            c = 'Q';
+            break;
+        case Chess::PieceType::King :
+            c = 'K';
+            break;
+    }
+    if (piece.color == Chess::PieceColor::Black) {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    return c;
+}
+
+void printBoard(const Chess::Board& board) {
+    for (int rank = 8; rank > 0; rank--) {
+        std::cout << rank << " ";
+        for (int file = 0; file < 8; file++) {
+            auto square = board.pieceAt(Chess::squareIndex(file, rank));
+            if (square) {
+                std::cout << pieceToChar(*square);
+            }
+            else {
+                std::cout << ".";
+            }
+            std::cout << " ";
+        }
+        std::cout << std::endl;
+    }
+    std::cout << "  A B C D E F G H\n";
+}
 
 int main() {
-    chess::Board board;
-    std::cout << "Hello from " << board.name() << "\n";
+    Chess::Board board;
+    printBoard(board);
     return 0;
 }
