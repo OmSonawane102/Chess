@@ -10,7 +10,7 @@ namespace Chess {
 		if (index < 0 || index >= TOTAL_SQUARE) {
 			return std::nullopt;
 		}
-		return m_squares.at(index);
+		return m_squares[index];
 	}
 
 	void Board::setupStartingPosition() {
@@ -32,7 +32,7 @@ namespace Chess {
 			m_squares[squareIndex(file, 2)] = Piece{ PieceColor::White, PieceType::Pawn };
 			// for black pieces :
 			m_squares[squareIndex(file,8)] = Piece{PieceColor::Black, backRank[file]};
-			m_squares[squareIndex(file, 7)] = Piece{ PieceColor::White, PieceType::Pawn };
+			m_squares[squareIndex(file, 7)] = Piece{ PieceColor::Black, PieceType::Pawn };
 		}
 
 	}

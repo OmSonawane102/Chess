@@ -31,9 +31,9 @@ char pieceToChar(const Chess::Piece& piece) {
 }
 
 void printBoard(const Chess::Board& board) {
-    for (int rank = 8; rank > 0; rank--) {
+    for (int rank = Chess::BOARD_SIZE; rank > 0; rank--) {
         std::cout << rank << " ";
-        for (int file = 0; file < 8; file++) {
+        for (int file = 0; file < Chess::BOARD_SIZE; file++) {
             auto square = board.pieceAt(Chess::squareIndex(file, rank));
             if (square) {
                 std::cout << pieceToChar(*square);
@@ -43,9 +43,9 @@ void printBoard(const Chess::Board& board) {
             }
             std::cout << " ";
         }
-        std::cout << std::endl;
+        std::cout << "\n";
     }
-    std::cout << "  A B C D E F G H\n";
+    std::cout << "  a b c d e f g h\n";
 }
 
 int main() {
