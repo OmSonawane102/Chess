@@ -1,4 +1,5 @@
 #include <chess/Board.h>
+#include <cassert>
 
 namespace Chess {
 
@@ -11,6 +12,22 @@ namespace Chess {
 			return std::nullopt;
 		}
 		return m_squares[index];
+	}
+
+	std::optional<Piece> Board::pieceAt(Square s) const {
+		int file = s.file, rank = s.rank;
+		int index = squareIndex(file, rank);
+		return Board::pieceAt(index);
+	}
+
+	void Board::setPiece(Square s, std::optional<Piece> piece) {
+		assert(isOnBoard(s) && "setPiece() called with off-board square!!");
+		m_squares[squareIndex(s)] = piece;
+	}
+
+	void Board::clear() {
+		m_squares.fill(std::nullopt);
+		return;
 	}
 
 	void Board::setupStartingPosition() {
