@@ -45,10 +45,10 @@ namespace Chess {
 
 		for (int file = 0; file < BOARD_SIZE; file++) {
 			// for white pieces :
-			m_squares[squareIndex(file, 1)] = Piece{PieceColor::White, backRank[file]};
+			m_squares[squareIndex(file, 1)] = Piece{ PieceColor::White, backRank[file] };
 			m_squares[squareIndex(file, 2)] = Piece{ PieceColor::White, PieceType::Pawn };
 			// for black pieces :
-			m_squares[squareIndex(file,8)] = Piece{PieceColor::Black, backRank[file]};
+			m_squares[squareIndex(file,8)] = Piece{ PieceColor::Black, backRank[file] };
 			m_squares[squareIndex(file, 7)] = Piece{ PieceColor::Black, PieceType::Pawn };
 		}
 
