@@ -1,6 +1,6 @@
 add_library(chess_engine
     src/Board.cpp
-)
+    src/MoveGenerator.cpp)
 
 target_include_directories(chess_engine PUBLIC include)
 

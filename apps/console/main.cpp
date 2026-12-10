@@ -1,4 +1,5 @@
 #include <chess/Board.h>
+#include <chess/MoveGenerator.h>
 #include <iostream>
 #include <cctype>
 
@@ -50,6 +51,14 @@ void printBoard(const Chess::Board& board) {
 
 int main() {
     Chess::Board board;
-    printBoard(board);
+    board.clear();
+    Chess::Piece whiteRook;
+    whiteRook.color = Chess::PieceColor::White;
+    whiteRook.type = Chess::PieceType::Rook;
+    Chess::Square d4{ 3, 4 };
+    board.setPiece(d4, whiteRook);
+    board.setPiece(Chess::Square { 3, 6 }, Chess::Piece { Chess::PieceColor::Black, Chess::PieceType::Pawn });
+    auto moves = generateRookMoves(board, d4);
+    std::cout << moves.size();
     return 0;
 }
