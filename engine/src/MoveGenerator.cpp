@@ -12,6 +12,8 @@ namespace Chess {
 		};
 
 		constexpr std::array<Direction, 4> rookDirections = { { { 1,0 },{ -1,0 },{ 0,1 },{ 0,-1 } } };
+		constexpr std::array<Direction, 4> bishopDirections = { { { 1,1 },{ -1,1 },{ 1,-1 },{ -1,-1 } } };
+		constexpr std::array<Direction, 8> queenDirections = { { { 1,1 },{ -1,1 },{ 1,-1 },{ -1,-1 },{ 1,0 },{ -1,0 },{ 0,1 },{ 0,-1 } } };
 
 		std::vector<Move> generateSlidingMoves(const Board& board, Square from, std::span<const Direction> directions) {
 			std::vector<Move>  moves;
@@ -42,5 +44,12 @@ namespace Chess {
 		std::vector<Move> generateRookMoves(const Board& board, Square from) {
 			return generateSlidingMoves(board, from, rookDirections);
 		}
-	
+		
+		std::vector<Move> generateBishopMoves(const Board& board, Square from) {
+			return generateSlidingMoves(board, from, bishopDirections);
+		}
+
+		std::vector<Move> generateQueenMoves(const Board& board, Square from) {
+			return generateSlidingMoves(board, from, queenDirections);
+		}
 }
