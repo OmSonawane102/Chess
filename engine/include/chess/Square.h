@@ -24,9 +24,4 @@ namespace Chess {
         if (s.file < 0 || s.file > 7 || s.rank < 1 || s.rank > 8) return false;
         return true;
     }
-
-    constexpr bool operator==(const Square& a, const Square& b) {
-        if (a.rank == b.rank && a.file == b.file) return true;
-        return false;
-    }
 }
